@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Secret Vibe</title>
+
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#000000" />
+
+<style>
+  :root{
+    --bg:#000000;
+    --fg:#ffffff;
+    --muted:rgba(255,255,255,.65);
+    --hair:rgba(255,255,255,.12);
+    --card:rgba(255,255,255,.06);
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .wrap{
+    width:min(420px, 92vw);
+    padding:20px 18px 24px;
+  }
+  .topmark{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-top:8px;
+    margin-bottom:10px;
+  }
+  .eyes{font-size:42px; line-height:1; transform-origin:center;}
+  .eyes.blink{animation:blink 2.8s ease-in-out infinite;}
+  .eyes.peek{animation:peek 900ms ease-in-out infinite;}
+  @keyframes blink{
+    0%, 92%, 100%{transform:scaleY(1)}
+    94%{transform:scaleY(.25)}
+    96%{transform:scaleY(1)}
+  }
+  @keyframes peek{
+    0%,100%{transform:translateX(0)}
+    40%{transform:translateX(-2px)}
+    70%{transform:translateX(2px)}
+  }
+  h1,h2,h3,p{margin:0}
+  h1{
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:-.02em;
+    text-align:center;
+    margin-top:12px;
+  }
+  .sub{
+    margin-top:10px;
+    text-align:center;
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.35;
+  }
+
+  .hint{
+    margin-top:14px;
+    text-align:center;
+    font-size:15px;
+    color:rgba(255,255,255,.78);
+    font-weight:600;
+    letter-spacing:-.01em;
+  }
+
+  .panel{
+    margin-top:18px;
+    border:1px solid var(--hair);
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:14px;
+  }
+
+  /* Segmented control (Apple-ish) */
+  .seg{
+    display:flex;
+    border:1px solid var(--hair);
+    border-radius:18px;
+    overflow:hidden;
+    background:rgba(255,255,255,.04);
+  }
+  .seg button{
+    flex:1;
+    padding:10px 10px;
+    background:transparent;
+    color:var(--muted);
+    border:0;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:-.01em;
+    cursor:pointer;
+  }
+  .seg button.active{
+    background:rgba(255,255,255,.12);
+    color:var(--fg);
+  }
+
+  .ctaRow{
+    display:flex;
+    gap:10px;
+    margin-top:12px;
+  }
+  button{
+    border:0;
+    border-radius:18px;
+    padding:12px 14px;
+    font-size:16px;
+    font-weight:650;
+    letter-spacing:-.01em;
+    cursor:pointer;
+  }
+  .btnPrimary{
+    background:rgba(255,255,255,.92);
+    color:#000;
+    flex:1;
+  }
+  .btnGhost{
+    background:rgba(255,255,255,.08);
+    color:var(--fg);
+    border:1px solid var(--hair);
+    flex:1;
+  }
+  .btnSmall{
+    padding:10px 12px;
+    font-size:14px;
+    font-weight:650;
+    border-radius:16px;
+  }
+  .btnDisabled{
+    opacity:.5;
+    pointer-events:none;
+  }
+
+  .hidden{display:none !important}
+
+  /* Hold ring */
+  .holdArea{
+    margin-top:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .ringWrap{
+    width:210px;
+    height:210px;
+    position:relative;
+    touch-action:none;
+    user-select:none;
+  }
+  .ringCenter{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+  }
+  .holdText{
+    font-size:14px;
+    color:var(--muted);
+    font-weight:650;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .count{
+    font-size:34px;
+    font-weight:750;
+    letter-spacing:-.02em;
+    opacity:.95;
+  }
+
+  .mini{
+    margin-top:14px;
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  /* Result */
+  .resultTop{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-top:10px;
+  }
+  .pct{
+    font-size:56px;
+    font-weight:800;
+    letter-spacing:-.03em;
+  
+    text-shadow: 0 0 18px rgba(255,255,255,.18);
+  }
+  .pair{
+    margin-top:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-size:16px;
+    color:var(--muted);
+  }
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px;
+    border-radius:18px;
+    border:1px solid var(--hair);
+    background:rgba(255,255,255,.06);
+  }
+  .dot{
+    width:14px; height:14px; border-radius:99px;
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(255,255,255,.06) inset;
+  }
+
+  .spark{
+    position:relative;
+  }
+  .spark::after{
+    content:"";
+    position:absolute;
+    inset:-6px;
+    border-radius:22px;
+    background:radial-gradient(circle at 20% 20%, rgba(255,255,255,.14), transparent 55%),
+               radial-gradient(circle at 80% 35%, rgba(255,255,255,.12), transparent 55%),
+               radial-gradient(circle at 40% 85%, rgba(255,255,255,.10), transparent 55%);
+    opacity:0;
+    animation:spark 900ms ease-out 1;
+    pointer-events:none;
+  }
+  @keyframes spark{
+    0%{opacity:0; transform:scale(.98)}
+    20%{opacity:1}
+    100%{opacity:0; transform:scale(1.02)}
+  }
+
+  .metaRow{
+    margin-top:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  /* Reactions */
+  .reactRow{
+    margin-top:14px;
+    display:flex;
+    gap:10px;
+    justify-content:center;
+  }
+  .reactBtn{
+    width:44px;
+    height:44px;
+    border-radius:16px;
+    border:1px solid var(--hair);
+    background:rgba(255,255,255,.06);
+    color:var(--fg);
+    font-size:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:26px;
+    transform:translateX(-50%);
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.18);
+    color:rgba(255,255,255,.92);
+    padding:10px 14px;
+    border-radius:16px;
+    font-size:13px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index:80;
+  }
+
+  /* Color grid (vote) */
+  .swatches{
+    margin-top:12px;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:10px;
+  }
+  .sw{
+    border-radius:16px;
+    border:1px solid var(--hair);
+    background:rgba(255,255,255,.06);
+    padding:12px 12px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    gap:10px;
+    box-sizing:border-box;
+    overflow:hidden;
+  
+  }
+  .sw .name{
+    font-size:13px;
+    color:var(--fg);
+    font-weight:650;
+    letter-spacing:-.01em;
+    opacity:.92;
+ 
+    flex:1;
+    min-width:0;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .sw .blob{
+    width:14px; height:14px; border-radius:99px;
+    background:#fff;
+    flex:0 0 auto;
+    box-shadow:0 0 0 3px rgba(255,255,255,.10) inset;
+  }
+  .sw.active{
+    outline:2px solid rgba(255,255,255,.42);
+    background:rgba(255,255,255,.10);
+  }
+
+
+  /* Mini progress */
+  .barWrap{
+    margin-top:12px;
+    width:100%;
+    height:8px;
+    border-radius:999px;
+    background:rgba(255,255,255,.08);
+    overflow:hidden;
+  }
+  .barFill{
+    height:100%;
+    width:0%;
+    border-radius:999px;
+    background:rgba(255,255,255,.38);
+  }
+  .barText{
+    margin-top:8px;
+    font-size:12px;
+    opacity:.62;
+    display:flex;
+    justify-content:space-between;
+  }
+
+  /* Vibe profile */
+  .profileList{
+    margin-top:12px;
+    border-top:1px solid rgba(255,255,255,.10);
+    padding-top:12px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .pRow{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13px;
+    opacity:.92;
+  }
+  .pRow .pName{ flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pRow .pPct{ font-variant-numeric:tabular-nums; opacity:.7; }
+
+  /* Hearts (crush / high match) */
+  .heartFx{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:50;
+    overflow:hidden;
+  }
+  .heart{
+    position:absolute;
+    font-size:18px;
+    opacity:.0;
+    transform:translateY(0) scale(.8);
+    animation:heartFloat 1.4s ease-out forwards;
+    filter:drop-shadow(0 0 8px rgba(255,80,140,.35));
+  }
+  @keyframes heartFloat{
+    0%{ opacity:0; transform:translateY(20px) scale(.7); }
+    10%{ opacity:.95; }
+    100%{ opacity:0; transform:translateY(-120px) scale(1.25); }
+  }
+  /* Camera modal */
+  .modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.92);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    z-index:50;
+  }
+  .modalCard{
+    width:min(520px, 96vw);
+    border:1px solid var(--hair);
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:#000;
+  }
+  video{width:100%; display:block; background:#000}
+  .modalBar{
+    display:flex;
+    gap:10px;
+    padding:12px;
+    background:rgba(255,255,255,.06);
+    border-top:1px solid var(--hair);
+  }
+  footer{
+    margin-top:18px;
+    text-align:center;
+    font-size:12px;
+    color:rgba(255,255,255,.45);
+  }
+
+  .seg button{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+  .seg button .mi{font-size:14px; line-height:1}
+  .seg button .mt{font-size:14px}
+
+  .ringWrap{position:relative;}
+  .swirl{
+    position:absolute;
+    inset:14px;
+    border-radius:999px;
+    background:radial-gradient(circle at 30% 30%, rgba(120,120,255,.22), transparent 55%),
+               radial-gradient(circle at 70% 40%, rgba(255,120,220,.16), transparent 58%),
+               radial-gradient(circle at 40% 80%, rgba(255,200,80,.10), transparent 60%);
+    filter: blur(12px);
+    opacity:0;
+    transform:scale(.96);
+    transition:opacity 220ms ease, transform 220ms ease;
+    pointer-events:none;
+  }
+  .ringWrap.holding .swirl{
+    opacity:1;
+    transform:scale(1);
+    animation:swirl 1.2s ease-in-out infinite alternate;
+  }
+  @keyframes swirl{
+    from{filter:blur(14px) hue-rotate(0deg)}
+    to{filter:blur(10px) hue-rotate(12deg)}
+  }
+
+  .mystery{
+    margin-top:10px;
+    font-size:13px;
+    color:rgba(255,255,255,.72);
+    text-align:left;
+    letter-spacing:-.01em;
+  }
+  .reactRow{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+  }
+  .react{
+    width:42px; height:42px;
+    border-radius:14px;
+    border:1px solid var(--hair);
+    background:rgba(255,255,255,.05);
+    color:var(--fg);
+    font-size:18px;
+    cursor:pointer;
+  }
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:26px;
+    transform:translateX(-50%);
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.14);
+    padding:10px 14px;
+    border-radius:14px;
+    font-size:13px;
+    color:rgba(255,255,255,.88);
+    backdrop-filter: blur(12px);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 160ms ease;
+  }
+  .toast.show{opacity:1}
+
+  .sparkDot{
+    position:absolute;
+    border-radius:99px;
+    background:rgba(255,255,255,.9);
+    filter: blur(.2px);
+    animation:sparkDot 1.2s ease-out forwards;
+    pointer-events:none;
+  }
+  @keyframes sparkDot{
+    0%{transform:translateY(6px) scale(.7); opacity:0}
+    20%{opacity:1}
+    100%{transform:translateY(-34px) scale(1); opacity:0}
+  }
+
+
+  @media (max-width: 360px){
+    .swatches{ grid-template-columns:repeat(2, 1fr); }
+  }
+
+  /* Daily */
+  .dailyCard{
+    margin-top:12px;
+    padding:14px 14px;
+    border-radius:16px;
+    border:1px solid var(--hair);
+    background:rgba(255,255,255,.05);
+  }
+  .dailyTop{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .streak{
+    font-size:13px;
+    opacity:.85;
+    white-space:nowrap;
+  }
+  .dailyQ{
+    margin-top:10px;
+    font-size:16px;
+    font-weight:650;
+    letter-spacing:-.01em;
+  }
+  .dailySub{
+    margin-top:6px;
+    font-size:13px;
+    opacity:.65;
+  }
+  .dailyRow{
+    margin-top:12px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+  }
+  .btnMini{
+    padding:10px 12px;
+    border-radius:14px;
+    border:1px solid var(--hair);
+    background:rgba(255,255,255,.04);
+    color:var(--fg);
+    font-weight:650;
+    font-size:13px;
+    cursor:pointer;
+    flex:1;
+  }
+  .btnMini.primary{
+    background:rgba(255,255,255,.10);
+  }
+  .tiny{
+    font-size:12px;
+    opacity:.6;
+  }
+  .revealLock{
+    opacity:.55;
+    pointer-events:none;
+  }
+
+  .hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:120;
+  }
+  .heart{
+    position:absolute;
+    font-size:18px;
+    animation:floatHeart 1.4s ease-out forwards;
+    will-change:transform,opacity;
+  }
+  @keyframes floatHeart{
+    0%{ transform:translateY(0) scale(.7); opacity:1; }
+    100%{ transform:translateY(-90px) scale(1.5); opacity:0; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- HOME -->
+    <section id="screenHome">
+      <div class="topmark">
+        <div class="eyes blink" aria-hidden="true">👀</div>
+      </div>
+
+      <h1>someone picked your vibe</h1>
+      <p class="sub">maybe someone you know…</p>
+      <p class="hint">hold to reveal</p>
+
+      <div class="panel">
+        <div class="seg" role="tablist" aria-label="mode">
+          <button id="modeFriends" class="active" onclick="setMode('friends')" role="tab"><span class="mi">👥</span><span class="mt">friends</span></button>
+          <button id="modeCrush" onclick="setMode('crush')" role="tab"><span class="mi">❤️</span><span class="mt">crush</span></button>
+          <button id="modeChaos" onclick="setMode('chaos')" role="tab"><span class="mi">⚡</span><span class="mt">chaos</span></button>
+          <button id="modeIcebreaker" onclick="setMode('icebreaker')" role="tab"><span class="mi">🧊</span><span class="mt">ice</span></button>
+        </div>
+
+        <div class="ctaRow">
+          <button class="btnPrimary" onclick="startHold()">start</button>
+          <button class="btnGhost" onclick="shareLink()" title="Share your link">share link</button>
+        </div>
+
+        <div class="metaRow">
+          <div id="dailyLine">today: —</div>
+          <div id="voteLine">votes: —</div>
+        </div>
+
+        <div class="barWrap" aria-hidden="true"><div class="barFill" id="homeBar"></div></div>
+        <div class="barText"><span id="homeBarLeft">0/10</span><span id="homeBarRight">hint at 5</span></div>
+
+        <div class="dailyCard" id="dailyCard">
+          <div class="dailyTop">
+            <div class="tiny" id="dailyStatus">today</div>
+            <div class="streak" id="streakLine">🔥 0 day streak</div>
+            <div class="streak" id="pairStreakLine" style="display:none">🔥 0 day streak with</div>
+          </div>
+          <div class="dailyQ" id="dailyQuestion">today’s vibe question</div>
+          <div class="dailySub" id="dailyProgress">0 votes today · reveal at 18:00</div>
+          <div class="dailyRow">
+            <button class="btnMini primary" id="dailyOpenBtn" onclick="openDaily()">open</button>
+            <button class="btnMini" onclick="shareLink()">share</button>
+          </div>
+        </div>
+      </div>
+
+      <footer>13+ · privacy · terms · imprint</footer>
+    </section>
+    <!-- DAILY -->
+    <section id="screenDaily" class="hidden">
+      <div class="topmark"><div class="eyes blink" aria-hidden="true">👀</div></div>
+      <h1 id="dailyTitle">today’s vibe</h1>
+      <p class="sub" id="dailySubtitle">friends vote all day. reveal at 18:00.</p>
+
+      <div class="panel">
+        <div class="dailyQ" id="dailyQ2">—</div>
+        <div class="dailySub" id="dailyMeta2">—</div>
+
+        <div class="barWrap" aria-hidden="true"><div class="barFill" id="dailyBar"></div></div>
+        <div class="barText"><span id="dailyBarLeft">0/10</span><span id="dailyBarRight">reveal 18:00</span></div>
+
+        <div class="ctaRow" style="margin-top:14px">
+          <button class="btnGhost" onclick="goHome()">back</button>
+          <button class="btnPrimary" id="dailyRevealBtn" onclick="dailyReveal()">reveal</button>
+        </div>
+
+        <div class="mini" id="dailyHint2">new hint at 5 votes · streak counts when you reveal</div>
+      </div>
+
+      <footer>13+ · privacy · terms · imprint</footer>
+    </section>
+
+
+    <!-- HOLD -->
+    <section id="screenHold" class="hidden">
+      <div class="topmark"><div class="eyes blink" id="eyesHold" aria-hidden="true">👀</div></div>
+      <h1 id="holdTitle">hold to reveal</h1>
+      <p class="sub" id="holdSub">keep holding…</p>
+
+      <div class="holdArea">
+        <div class="ringWrap" id="ringWrap"
+          onpointerdown="holdStart(event)" onpointerup="holdEnd(event)" onpointercancel="holdEnd(event)" onpointerleave="holdEnd(event)">
+          <div class="swirl" aria-hidden="true"></div>
+          <svg width="210" height="210" viewBox="0 0 210 210" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop id="g1" offset="0%" stop-color="#6d28d9"/>
+                <stop id="g2" offset="100%" stop-color="#0ea5e9"/>
+              </linearGradient>
+            </defs>
+            <circle cx="105" cy="105" r="86" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="14"/>
+            <circle id="prog" cx="105" cy="105" r="86" fill="none" stroke="url(#ringGrad)" stroke-linecap="round" stroke-width="14"
+              stroke-dasharray="540" stroke-dashoffset="540"/>
+          </svg>
+
+          <div class="ringCenter">
+            <div class="holdText">hold</div>
+            <div class="count" id="count">1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mini" id="hint">release to cancel</div>
+
+      <div class="ctaRow">
+        <button class="btnGhost" onclick="goHome()">back</button>
+        <button class="btnPrimary btnDisabled" id="skipBtn" onclick="forceReveal()">reveal</button>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screenResult" class="hidden">
+      <div class="topmark"><div class="eyes blink" aria-hidden="true">👀</div></div>
+      <h1>your vibe match</h1>
+      <p class="sub" id="resultLine">—</p>
+      <p class="sub" id="resultWords" style="margin-top:6px; opacity:.92">—</p>
+
+      <div class="panel spark" id="resultCard">
+        <div class="resultTop">
+          <div class="pct" id="pct">—%</div>
+        </div>
+
+        <div class="pair">
+          <span class="chip"><span class="dot" id="dotA"></span><span id="nameA">—</span></span>
+          <span style="opacity:.55">×</span>
+          <span class="chip"><span class="dot" id="dotB"></span><span id="nameB">—</span></span>
+        </div>
+
+        <div class="metaRow" style="margin-top:16px">
+          <div id="moreVotes">—</div>
+          <div id="modeLabel">—</div>
+        </div>
+        <div class="mystery" id="mysteryHint">unlock hint after 5 votes</div>
+        <div class="barWrap" aria-hidden="true"><div class="barFill" id="modeBar"></div></div>
+        <div class="barText"><span id="modeBarLeft">0/10 votes</span><span id="modeBarRight">next hint</span></div>
+
+        <div class="profileList" id="profileList" aria-label="vibe profile"></div>
+
+
+        <div class="reactRow" id="reactRow" style="margin-top:14px">
+          <button class="react" onclick="react('👀')">👀</button>
+          <button class="react" onclick="react('🔥')">🔥</button>
+          <button class="react" onclick="react('💀')">💀</button>
+          <button class="react" onclick="react('💖')">💖</button>
+          <button class="react" onclick="react('😂')">😂</button>
+        </div>
+
+        <div class="ctaRow" style="margin-top:14px">
+          <button class="btnGhost" onclick="openCamera(false)">selfie</button>
+          <button class="btnGhost" onclick="openCamera(true)">duo</button>
+          <button class="btnPrimary" onclick="shareCard()">share story</button>
+        </div>
+
+        <div class="ctaRow">
+          <button class="btnPrimary" onclick="sendIcebreaker()">icebreaker</button>
+        </div>
+
+        <div class="ctaRow">
+          <button class="btnGhost" onclick="shareLink()">share link</button>
+          <button class="btnGhost" onclick="startHold()">again</button>
+        </div>
+
+        <div class="reactRow" aria-label="reactions">
+          <button class="reactBtn" onclick="react('👀')" aria-label="eyes">👀</button>
+          <button class="reactBtn" onclick="react('🔥')" aria-label="fire">🔥</button>
+          <button class="reactBtn" onclick="react('💀')" aria-label="skull">💀</button>
+          <button class="reactBtn" onclick="react('💖')" aria-label="heart">💖</button>
+          <button class="reactBtn" onclick="react('😂')" aria-label="laugh">😂</button>
+        </div>
+      </div>
+
+      <footer>tip: send your link — votes unlock better matches.</footer>
+    </section>
+
+    <!-- VOTE -->
+    <section id="screenVote" class="hidden">
+      <div class="topmark"><div class="eyes blink" aria-hidden="true">👀</div></div>
+      <h1 id="voteTitle">pick their vibe</h1>
+      <p class="sub" id="voteSub">one tap. anonymous.</p>
+
+      <div class="panel">
+        <div class="seg" role="tablist" aria-label="vote mode">
+          <button id="vModeFriends" class="active" onclick="setVoteMode('friends')"><span class="mi">👥</span><span class="mt">friends</span></button>
+          <button id="vModeCrush" onclick="setVoteMode('crush')"><span class="mi">❤️</span><span class="mt">crush</span></button>
+          <button id="vModeChaos" onclick="setVoteMode('chaos')"><span class="mi">⚡</span><span class="mt">chaos</span></button>
+          <button id="vModeIcebreaker" onclick="setVoteMode('icebreaker')"><span class="mi">🧊</span><span class="mt">ice</span></button>
+        </div>
+
+        <div class="swatches" id="swatches"></div>
+
+        <div class="ctaRow">
+          <button class="btnGhost" onclick="openAppFromVote()">skip</button>
+          <button id="sendVoteBtn" class="btnPrimary btnDisabled" onclick="sendVote()">send</button>
+        </div>
+
+        <div class="mini" id="voteHint">they’ll see the match after more votes.</div>
+      </div>
+
+      <footer>not affiliated with any platform.</footer>
+    </section>
+
+    <!-- CAMERA MODAL -->
+    <div id="camModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modalCard">
+        <video id="camVideo" autoplay playsinline></video>
+        <div class="modalBar">
+          <button class="btnGhost btnSmall" onclick="closeCamera()">close</button>
+          <button class="btnGhost btnSmall" id="duoToggleBtn" style="display:none" onclick="toggleDuoTarget()">photo 1/2</button>
+          <button class="btnPrimary btnSmall" onclick="takeSelfie()">take photo</button>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="shareCanvas" class="hidden"></canvas>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+<script>
+/* =========================
+   Minimal, viral PWA demo
+   - localStorage simulates votes (no backend)
+   ========================= */
+
+const HOLD_MS = 1650;
+const COUNT_STEPS = [1,2,3];
+let holdRAF = null;
+let holdStartAt = 0;
+let holding = false;
+let selfieDataUrl = null;
+let selfieDataUrl2 = null;
+let camStream = null;
+let duoModeActive = false;
+let duoTarget = 1; // 1 or 2
+
+function haptic(ms){
+  try{
+    if(navigator.vibrate) navigator.vibrate(ms);
+  }catch(e){}
+}
+
+let lastStepIdx = -1;
+let lastReaction = null;
+
+const MODES = {
+  friends: { label: "friends", tagline: "how people see you", palette: ["purple","blue","green","pink","yellow","red"] },
+  crush:   { label: "crush",   tagline: "secret crush vibes", palette: ["red","pink","purple","blue","yellow","green"] },
+  chaos:   { label: "chaos",   tagline: "random chaos",       palette: ["yellow","red","green","purple","blue","pink"] },
+  icebreaker:{ label:"ice",     tagline: "icebreaker vibes",   palette: ["blue","green","yellow","pink","purple","red"] },
+};
+
+
+const DAILY_QUESTIONS = {
+  friends: [
+    "who has the calmest energy today?",
+    "who feels most mysterious today?",
+    "who gives golden retriever vibes today?",
+    "who’s the real therapist friend today?",
+    "who feels like main character today?"
+  ],
+  crush: [
+    "who has the biggest crush energy today?",
+    "who feels most irresistible today?",
+    "who’s giving flirty aura today?",
+    "who feels dangerously charming today?",
+    "who’s the heartbreaker today?"
+  ],
+  chaos: [
+    "who is pure chaotic energy today?",
+    "who’s in villain arc today?",
+    "who’s in gremlin mode today?",
+    "who’s the plot twist today?",
+    "who’s unhinged today?"
+  ],
+  icebreaker: [
+    "who’s the best first impression today?",
+    "who’s the easiest to talk to today?",
+    "who’s the funniest icebreaker today?",
+    "who starts the best conversations today?",
+    "who feels like instant best friend today?"
+  ],
+};
+
+function dailyQuestionFor(mode){
+  return seededPick(`${state.uid}_${todayKey()}_${mode}_q`, DAILY_QUESTIONS[mode] || DAILY_QUESTIONS.friends);
+}
+
+function votesToday(uid, mode){
+  return getVotes(uid, mode).filter(v => v && v.d === todayKey());
+}
+
+function revealEligible(){
+  const d = new Date();
+  const hr = d.getHours();
+  // "Evening reveal" — 18:00 local time. For testing, we also allow reveal when >= 10 votes today.
+  const vt = votesToday(state.uid, state.mode).length;
+  return (hr >= 18) || (vt >= 10);
+}
+
+function timeToRevealText(){
+  const now = new Date();
+  const target = new Date(now);
+  target.setHours(18,0,0,0);
+  if(now >= target) return "reveal is live";
+  const diff = target - now;
+  const h = Math.floor(diff/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  return `reveal in ${h}h ${String(m).padStart(2,'0')}m`;
+}
+
+
+
+// Each mode maps "vibe words" -> color (keeps the color-match logic, but makes the vote more social)
+const MODE_OPTIONS = {
+  friends: [
+    { key:"purple", label:"mysterious" },
+    { key:"blue",   label:"calm" },
+    { key:"green",  label:"grounded" },
+    { key:"pink",   label:"romantic" },
+    { key:"yellow", label:"chaotic" },
+    { key:"red",    label:"bold" },
+  ],
+  crush: [
+    { key:"red",    label:"sexy" },
+    { key:"pink",   label:"cute" },
+    { key:"purple", label:"dangerous" },
+    { key:"blue",   label:"soft" },
+    { key:"yellow", label:"flirty" },
+    { key:"green",  label:"safe" },
+  ],
+  chaos: [
+    { key:"yellow", label:"gremlin" },
+    { key:"red",    label:"villain arc" },
+    { key:"green",  label:"npc energy" },
+    { key:"purple", label:"unhinged" },
+    { key:"blue",   label:"plot twist" },
+    { key:"pink",   label:"main character" },
+  ],
+  icebreaker: [
+    { key:"blue",   label:"deep talker" },
+    { key:"green",  label:"bestie energy" },
+    { key:"yellow", label:"party starter" },
+    { key:"pink",   label:"compliment machine" },
+    { key:"purple", label:"mystery friend" },
+    { key:"red",    label:"confidence" },
+  ]
+};
+
+const COLORS = {
+  purple:{ name:"purple", hex:"#7c3aed", hue:270 },
+  blue:{   name:"blue",   hex:"#0ea5e9", hue:200 },
+  red:{    name:"red",    hex:"#ef4444", hue:  0 },
+  yellow:{ name:"yellow", hex:"#f59e0b", hue: 40 },
+  green:{  name:"green",  hex:"#22c55e", hue:140 },
+  pink:{   name:"pink",   hex:"#ec4899", hue:330 },
+};
+
+const $ = (id)=>document.getElementById(id);
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, (c)=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;",
+  }[c]));
+}
+
+const state = {
+  uid: null,
+  mode: "friends",
+  voteMode: "friends",
+  myColorKey: null,
+  theirColorKey: null,
+  match: 0,
+  voteForUid: null,
+  selectedVoteColor: null,
+  lastReaction: null,
+  dailyRevealed: false,
+};
+
+function todayKey(){
+  const d = new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  const dd = String(d.getDate()).padStart(2,'0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+function getUid(){
+  let uid = localStorage.getItem("sv_uid");
+  if(!uid){
+    uid = Math.random().toString(36).slice(2,10);
+    localStorage.setItem("sv_uid", uid);
+  }
+  return uid;
+
+
+
+/* ===== Daily streak ===== */
+function streakKey(){ return `sv_streak_${state.uid}`; }
+
+function getStreak(){
+  const raw = localStorage.getItem(streakKey());
+  if(!raw) return { count:0, lastDay:null, completedDay:null };
+  try{ return JSON.parse(raw); }catch{ return { count:0, lastDay:null, completedDay:null }; }
+}
+
+function setStreak(obj){
+  localStorage.setItem(streakKey(), JSON.stringify(obj));
+}
+
+function markDailyComplete(){
+  const today = todayKey();
+  const s = getStreak();
+  if(s.completedDay === today) return s;
+
+  // If last completion was yesterday, increment; else reset to 1
+  const dToday = new Date(today+"T00:00:00");
+  const dYesterday = new Date(dToday.getTime() - 86400000);
+  const yKey = dYesterday.toISOString().slice(0,10);
+
+  let next = 1;
+  if(s.completedDay === yKey) next = (s.count||0) + 1;
+
+  const out = { count: next, lastDay: today, completedDay: today };
+  setStreak(out);
+  // also advance pair streak (if set)
+  try{ markPairDailyComplete(); }catch(e){}
+  return out;
+}
+
+}
+
+function setMode(mode){
+  state.mode = mode;
+  ["friends","crush","chaos","icebreaker"].forEach(m=>{
+    $("mode"+cap(m)).classList.toggle("active", m===mode);
+  });
+  renderHomeMeta();
+}
+
+function setVoteMode(mode){
+  state.voteMode = mode;
+  ["friends","crush","chaos","icebreaker"].forEach(m=>{
+    $("vMode"+cap(m)).classList.toggle("active", m===mode);
+  });
+  state.selectedVoteColor = null;
+  renderSwatches();
+  $("sendVoteBtn").classList.add("btnDisabled");
+}
+
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+function show(screenId){
+  ["screenHome","screenHold","screenResult","screenVote"].forEach(id=>{
+    $(id).classList.toggle("hidden", id!==screenId);
+  });
+}
+
+function goHome(){
+  stopHold();
+  show("screenHome");
+  renderHomeMeta();
+
+function openDaily(){
+  show("screenDaily");
+  renderDaily();
+}
+
+function renderDaily(){
+  const q = dailyQuestionFor(state.mode);
+  $("dailyQ2").textContent = q;
+  const vt = votesToday(state.uid, state.mode).length;
+  const eligible = revealEligible();
+  $("dailyMeta2").textContent = `${vt} vote${vt===1?"":"s"} today · ${eligible ? "reveal is live" : timeToRevealText()}`;
+  const bar = $("dailyBar");
+  if(bar) bar.style.width = (Math.min(10, vt)/10*100).toFixed(0) + "%";
+  $("dailyBarLeft").textContent = `${Math.min(vt,10)}/10`;
+  $("dailyBarRight").textContent = eligible ? "tap reveal" : "reveal 18:00";
+  const btn = $("dailyRevealBtn");
+  if(btn){
+    btn.classList.toggle("btnDisabled", !eligible);
+    btn.disabled = !eligible;
+  }
+}
+
+function dailyReveal(){
+  if(!revealEligible()){
+    haptic(10);
+    return;
+  }
+
+  // Pick today's top voted color (from today's votes). If none, use deterministic daily color.
+  const todays = votesToday(state.uid, state.mode);
+  let top = null;
+  if(todays.length){
+    const counts = {};
+    for(const v of todays){
+      counts[v.c] = (counts[v.c]||0)+1;
+    }
+    top = Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+  } else {
+    top = seededPick(`${state.uid}_${todayKey()}_${state.mode}_daily`, MODES[state.mode].palette);
+  }
+
+  // Compare with today's base color to get a "match"
+  const base = seededPick(`${state.uid}_${todayKey()}_${state.mode}`, MODES[state.mode].palette);
+  state.myColorKey = base;
+  state.theirColorKey = top;
+  state.match = matchScore(base, top);
+
+  // Mark streak completion (counts when you reveal)
+  markDailyComplete();
+
+  // Go to result with a small "today" note
+  state.dailyRevealed = true;
+  reveal();
+  goHome();
+}
+
+}
+
+function startHold(){
+  stopHold();
+  pickMatchForCurrentMode();
+  // set gradient
+  setRingGradient(state.myColorKey, state.theirColorKey);
+  $("holdTitle").textContent = "hold to reveal";
+  $("holdSub").textContent = MODES[state.mode].tagline;
+  $("skipBtn").classList.add("btnDisabled");
+  $("prog").style.strokeDashoffset = "540";
+  $("count").textContent = "1";
+  show("screenHold");
+}
+
+function forceReveal(){
+  reveal();
+}
+
+function holdStart(e){
+  e.preventDefault();
+  if(holding) return;
+  holding = true;
+  holdStartAt = performance.now();
+  lastStepIdx = -1;
+  $("ringWrap").classList.add("holding");
+  haptic(10);
+  const eh = $("eyesHold");
+  if(eh){ eh.classList.add("peek"); }
+  $("hint").textContent = "release to cancel";
+  $("skipBtn").classList.remove("btnDisabled");
+  stepCounter(0);
+  loop();
+}
+
+function holdEnd(e){
+  if(!holding) return;
+  // cancel if not done
+  if(performance.now() - holdStartAt < HOLD_MS){
+    stopHold();
+    const eh = $("eyesHold");
+    if(eh){ eh.classList.remove("peek"); }
+    $("hint").textContent = "canceled";
+    // reset UI
+    $("prog").style.strokeDashoffset = "540";
+    $("count").textContent = "1";
+    setTimeout(()=>{$("hint").textContent="release to cancel";}, 650);
+  }
+}
+
+function loop(){
+  const t = performance.now();
+  const elapsed = t - holdStartAt;
+  const p = Math.min(1, elapsed / HOLD_MS);
+
+  // ring
+  const dash = 540;
+  $("prog").style.strokeDashoffset = String(dash * (1-p));
+
+  // counter 1-2-3
+  const idx = Math.min(COUNT_STEPS.length-1, Math.floor(p * COUNT_STEPS.length));
+  $("count").textContent = String(COUNT_STEPS[idx]);
+  if(idx !== lastStepIdx){
+    lastStepIdx = idx;
+    // subtle haptics on 1/2/3
+    haptic(8);
+  }
+
+  if(p >= 1){
+    reveal();
+    return;
+  }
+  holdRAF = requestAnimationFrame(loop);
+}
+
+function stopHold(){
+  holding = false;
+  $("ringWrap").classList.remove("holding");
+  if(holdRAF) cancelAnimationFrame(holdRAF);
+  holdRAF = null;
+  const eh = $("eyesHold");
+  if(eh){ eh.classList.remove("peek"); }
+}
+
+function stepCounter(n){ /* reserved for future haptics */ }
+
+function setRingGradient(aKey,bKey){
+  const a = COLORS[aKey].hex;
+  const b = COLORS[bKey].hex;
+  $("g1").setAttribute("stop-color", a);
+  $("g2").setAttribute("stop-color", b);
+}
+
+function hueDist(a,b){
+  const d = Math.abs(a-b) % 360;
+  return Math.min(d, 360-d);
+}
+
+// 0..100 (higher is closer)
+function matchScore(aKey,bKey){
+  const a = COLORS[aKey].hue;
+  const b = COLORS[bKey].hue;
+  const d = hueDist(a,b); // 0..180
+  // curve: closer hues -> high score, far -> low
+  const linear = 1 - (d/180);
+  const curved = Math.pow(Math.max(0, linear), 1.35);
+  const score = Math.round(curved * 100);
+  // clamp & make it feel "human"
+  return Math.max(3, Math.min(100, score));
+}
+
+function labelFor(mode, colorKey){
+  const opts = MODE_OPTIONS[mode] || [];
+  const found = opts.find(o=>o.key===colorKey);
+  return found ? found.label : COLORS[colorKey]?.name || "";
+}
+
+function seededPick(seedStr, arr){
+  // deterministic pseudo-random
+  let h = 2166136261;
+  for(let i=0;i<seedStr.length;i++){
+    h ^= seedStr.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  const idx = Math.abs(h) % arr.length;
+  return arr[idx];
+}
+
+function votesKey(uid, mode){
+  return `sv_votes_${uid}_${mode}`;
+}
+
+function getVotes(uid, mode){
+  const raw = localStorage.getItem(votesKey(uid, mode));
+  if(!raw) return [];
+  try{ return JSON.parse(raw) || []; }catch{ return []; }
+}
+
+function addVote(uid, mode, colorKey){
+  const k = votesKey(uid, mode);
+  const votes = getVotes(uid, mode);
+  votes.push({ t: Date.now(), d: todayKey(), c: colorKey });
+  localStorage.setItem(k, JSON.stringify(votes));
+}
+
+function totalVotes(uid){
+  const modes = Object.keys(MODES);
+  return modes.reduce((sum,m)=> sum + getVotes(uid,m).length, 0);
+}
+
+function topVotedColor(uid, mode){
+  const votes = getVotes(uid, mode);
+  if(!votes.length) return null;
+  const counts = {};
+  votes.forEach(v=>{ counts[v.c] = (counts[v.c]||0)+1; });
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+}
+
+function pickMatchForCurrentMode(){
+  const mode = state.mode;
+  const palette = MODES[mode].palette;
+
+  // "my" color = daily deterministic color for retention feeling
+  const my = seededPick(`${state.uid}_${todayKey()}_${mode}`, palette);
+
+  // "their" color = top voted (if any), otherwise random
+  const top = topVotedColor(state.uid, mode);
+  const their = top ? top : seededPick(`${state.uid}_${Date.now()}_${mode}`, palette);
+
+  state.myColorKey = my;
+  state.theirColorKey = their;
+  state.match = matchScore(my, their);
+}
+
+function reveal(){
+  stopHold();
+  haptic(18);
+  spawnParticles();
+  // hearts for crush / strong matches
+  if(state.mode==='crush' || state.match>=88){
+    const intensity = Math.min(1, Math.max(0, (state.match-80)/20));
+    spawnHearts(intensity);
+  }
+
+  const eh = $("eyesHold");
+  if(eh){ eh.classList.remove("peek"); }
+  // show result
+  $("pct").textContent = `${state.match}%`;
+  $("nameA").textContent = COLORS[state.myColorKey].name;
+  $("nameB").textContent = COLORS[state.theirColorKey].name;
+  $("dotA").style.background = COLORS[state.myColorKey].hex;
+  $("dotB").style.background = COLORS[state.theirColorKey].hex;
+
+  const isDaily = !!state.dailyRevealed;
+  $("resultLine").textContent = isDaily ? "today people saw you as" : MODES[state.mode].tagline;
+  $("resultWords").textContent = `${labelFor(state.mode, state.myColorKey)} × ${labelFor(state.mode, state.theirColorKey)}`;
+  $("modeLabel").textContent = MODES[state.mode].label;
+  state.dailyRevealed = false;
+
+  const v = getVotes(state.uid, state.mode).length;
+  updateMysteryHint(v);
+
+  // progress (mode)
+  const needed = Math.max(0, 10 - v);
+  $("moreVotes").textContent = needed>0 ? `${needed} more votes to unlock better matches` : `unlocked · ${v} votes`;
+  const pct = Math.min(100, Math.round((v/10)*100));
+  const modeBar = $("modeBar");
+  if(modeBar) modeBar.style.width = pct + "%";
+  const modeLeft = $("modeBarLeft");
+  if(modeLeft) modeLeft.textContent = `${Math.min(v,10)}/10 votes`;
+  const modeRight = $("modeBarRight");
+  if(modeRight) modeRight.textContent = v>=5 ? (v>=10 ? "unlocked" : "hint unlocked") : `hint at 5`;
+
+  // vibe profile (top 3 for this mode)
+  const list = $("profileList");
+  if(list){
+    const top = topVibesSummary(state.uid, state.mode);
+    if(top.length){
+      list.innerHTML = top.map(t=>{
+        const dot = COLORS[t.key].hex;
+        return `<div class="pRow"><span class="dot" style="width:10px;height:10px;background:${dot};box-shadow:none"></span><span class="pName">${escapeHtml(t.label||COLORS[t.key].name)}</span><span class="pPct">${t.pct}%</span></div>`;
+      }).join("");
+    }else{
+      list.innerHTML = `<div class="mini" style="opacity:.6">get votes to build your vibe profile.</div>`;
+    }
+  }
+
+  // retrigger spark animation by cloning node
+  const card = $("resultCard");
+  card.classList.remove("spark");
+  void card.offsetWidth;
+  card.classList.add("spark");
+
+  show("screenResult");
+  renderHomeMeta();
+}
+
+function hintLetterFor(uid){
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let h = 0;
+  for(let i=0;i<uid.length;i++) h = (h*31 + uid.charCodeAt(i)) >>> 0;
+  return letters[h % letters.length];
+}
+function updateMysteryHint(votesCount){
+  const el = $("mysteryHint");
+  if(!el) return;
+  if(votesCount >= 5){
+    el.textContent = `hint: first letter ${hintLetterFor(state.uid)}`;
+  }else{
+    const left = 5 - votesCount;
+    el.textContent = `unlock hint after ${left} more vote${left===1?"":"s"}`;
+  }
+}
+
+
+function topVibesSummary(uid, mode){
+  const votes = getVotes(uid, mode);
+  if(!votes.length) return [];
+  const counts = {};
+  votes.forEach(v=>{ counts[v.c]=(counts[v.c]||0)+1; });
+  const total = votes.length;
+  return Object.entries(counts)
+    .sort((a,b)=>b[1]-a[1])
+    .slice(0,3)
+    .map(([key,count])=>({
+      key,
+      count,
+      pct: Math.round((count/total)*100),
+      label: labelFor(mode, key)
+    }));
+}
+
+function renderHomeMeta(){
+  const dailyKey = seededPick(`${state.uid}_${todayKey()}_${state.mode}`, MODES[state.mode].palette);
+  const dailyWord = labelFor(state.mode, dailyKey);
+  $("dailyLine").textContent = `today's vibe: ${dailyWord}`;
+
+  const total = totalVotes(state.uid);
+  $("voteLine").textContent = `votes: ${total}`;
+
+  const v = getVotes(state.uid, state.mode).length;
+  const homeBar = $("homeBar");
+  if(homeBar){
+    homeBar.style.width = (Math.min(10, v)/10*100).toFixed(0) + "%";
+  }
+  const left = $("homeBarLeft");
+  if(left) left.textContent = `${Math.min(v,10)}/10`;
+  const right = $("homeBarRight");
+  if(right) right.textContent = v>=5 ? "hint unlocked" : "hint at 5"
+  // Daily card
+  const q = dailyQuestionFor(state.mode);
+  const vt = votesToday(state.uid, state.mode).length;
+  const eligible = revealEligible();
+  const st = getStreak();
+  const streakTxt = st.count === 1 ? "🔥 1 day streak" : `🔥 ${st.count} day streak`;
+  $("streakLine").textContent = streakTxt;
+  const pname = getPairName();
+  const pLine = $("pairStreakLine");
+  if(pLine){
+    if(pname){
+      const ps = getPairStreak();
+      const pc = ps.count || 0;
+      pLine.style.display = "block";
+      pLine.textContent = pc===1 ? `🔥 1 day streak with ${pname}` : `🔥 ${pc} day streak with ${pname}`;
+    } else {
+      pLine.style.display = "none";
+      pLine.textContent = "";
+    }
+  }
+  $("dailyQuestion").textContent = q;
+  $("dailyProgress").textContent = `${vt} vote${vt===1?"":"s"} today · ${eligible ? "reveal is live" : "reveal at 18:00"}`;
+  $("dailyStatus").textContent = eligible ? "today · reveal" : "today";
+  const btn = $("dailyOpenBtn");
+  if(btn){
+    btn.textContent = eligible ? "reveal" : "open";
+  }
+}}
+
+function shareLink(){
+  const url = makeVoteUrl(state.mode);
+  if(navigator.share){
+    navigator.share({ title:"Secret Vibe", text:"👀 someone picked your vibe", url }).catch(()=>{});
+  } else {
+    prompt("Copy your link:", url);
+  }
+
+}
+
+function sendIcebreaker(){
+  const url = makeVoteUrl(state.mode);
+  const pct = Math.round(state.matchPct || 0);
+  const vibe = labelFor(state.mode, state.myColorKey);
+  const mode = state.mode;
+
+  const lines = [];
+  lines.push("👀 vibe check");
+  if(pct){
+    lines.push(`we're ${pct}% match · ${vibe}`);
+  } else {
+    lines.push(`my vibe: ${vibe}`);
+  }
+
+  // mode-flavored prompt
+  if(mode==="crush"){
+    lines.push(pct>=85 ? "lowkey… that's kinda insane 😳" : "no pressure. just vibes.");
+    lines.push("wanna grab a coffee sometime?");
+  } else if(mode==="icebreaker"){
+    lines.push("icebreaker: 2 truths + 1 lie?");
+  } else if(mode==="chaos"){
+    lines.push(pct>=85 ? "we're literally chaos twins 💀" : "chaos level: questionable 😭");
+    lines.push("send me your top 3 emojis.");
+  } else {
+    lines.push("what vibe do you get from me?");
+  }
+
+  lines.push(url);
+  const text = lines.join("\n\n");
+
+  // universal: share sheet; fallback: copy
+  if(navigator.share){
+    navigator.share({ title:"Secret Vibe", text, url }).then(()=>{
+      maybeSetPairName();
+    }).catch(()=>{});
+  } else {
+    copyText(text);
+    toast("icebreaker copied");
+    maybeSetPairName();
+  }
+}
+
+function maybeSetPairName(){
+  const current = getPairName();
+  if(current) return;
+  const name = prompt("pair name (optional):", "Alex");
+  if(name && name.trim()){
+    setPairName(name.trim());
+    renderHomeMeta();
+    toast(`pair: ${name.trim()}`);
+  }
+}
+
+function getPairName(){
+  return localStorage.getItem(pairNameKey()) || "";
+}
+function setPairName(name){
+  localStorage.setItem(pairNameKey(), name);
+}
+function pairNameKey(){
+  return `sv_pair_name_${state.uid}`;
+}
+function pairStreakKey(){
+  return `sv_pair_streak_${state.uid}`;
+}
+function getPairStreak(){
+  try{ return JSON.parse(localStorage.getItem(pairStreakKey())||"{}"); }catch(e){ return {}; }
+}
+function setPairStreak(obj){
+  localStorage.setItem(pairStreakKey(), JSON.stringify(obj));
+}
+function markPairDailyComplete(){
+  const name = getPairName();
+  if(!name) return null;
+  const today = todayKey();
+  const s = getPairStreak();
+  if(s.completedDay === today) return s;
+
+  const dToday = new Date(today+"T00:00:00");
+  const dYesterday = new Date(dToday.getTime() - 86400000);
+  const yKey = dYesterday.toISOString().slice(0,10);
+
+  let next = 1;
+  if(s.completedDay === yKey) next = (s.count||0) + 1;
+
+  const out = { count: next, completedDay: today };
+  setPairStreak(out);
+  return out;
+}
+
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).catch(()=>{});
+  } else {
+    const ta=document.createElement("textarea");
+    ta.value=t;
+    ta.style.position="fixed"; ta.style.left="-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    ta.remove();
+  }
+}
+
+function makeVoteUrl(mode){
+  const u = new URL(window.location.href);
+  u.searchParams.set("vote","1");
+  u.searchParams.set("for", state.uid);
+  u.searchParams.set("mode", mode);
+  return u.toString();
+}
+
+function openAppFromVote(){
+  const u = new URL(window.location.href);
+  u.searchParams.delete("vote");
+  u.searchParams.delete("for");
+  u.searchParams.delete("mode");
+  window.location.href = u.toString();
+}
+
+function renderSwatches(){
+  const options = MODE_OPTIONS[state.voteMode] || [];
+  const root = $("swatches");
+  root.innerHTML = "";
+  options.forEach(opt=>{
+    const key = opt.key;
+    const el = document.createElement("div");
+    el.className = "sw";
+    el.onclick = ()=>{
+      state.selectedVoteColor = key;
+      [...root.children].forEach(c=>c.classList.remove("active"));
+      el.classList.add("active");
+      $("sendVoteBtn").classList.remove("btnDisabled");
+    };
+    el.innerHTML = `<div class="name">${escapeHtml(opt.label)}</div><div class="blob" style="background:${COLORS[key].hex}"></div>`;
+    root.appendChild(el);
+  });
+}
+
+function sendVote(){
+  if(!state.voteForUid || !state.selectedVoteColor) return;
+
+  // simple anti-spam: 1 vote per day per device per target+mode
+  const lockKey = `sv_voted_${state.voteForUid}_${state.voteMode}_${todayKey()}`;
+  if(localStorage.getItem(lockKey)){
+    $("voteHint").textContent = "already sent today. try again tomorrow.";
+    return;
+  }
+
+  addVote(state.voteForUid, state.voteMode, state.selectedVoteColor);
+  localStorage.setItem(lockKey, "1");
+
+  // confirmation (minimal)
+  $("voteTitle").textContent = "sent 👀";
+  $("voteSub").textContent = "they'll see it soon.";
+  $("voteHint").textContent = "now get your own vibe.";
+  $("sendVoteBtn").classList.add("btnDisabled");
+  setTimeout(()=>openAppFromVote(), 550);
+}
+
+/* ======= Camera & Sharecard ======= */
+async function openCamera(duo=false){
+  try{
+    duoModeActive = !!duo;
+    duoTarget = 1;
+    if(duoModeActive){
+      // reset duo images for a fresh split
+      selfieDataUrl = null;
+      selfieDataUrl2 = null;
+    }
+    const modal = $("camModal");
+    modal.classList.remove("hidden");
+    const video = $("camVideo");
+    const tbtn = $("duoToggleBtn");
+    if(tbtn){
+      tbtn.style.display = duoModeActive ? "inline-flex" : "none";
+      tbtn.textContent = duoModeActive ? "photo 1/2" : "";
+    }
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode:"user" }, audio:false });
+    video.srcObject = camStream;
+  }catch(e){
+    alert("camera blocked");
+    closeCamera();
+  }
+}
+
+function closeCamera(){
+  const modal = $("camModal");
+  modal.classList.add("hidden");
+  const video = $("camVideo");
+  if(video) video.srcObject = null;
+  if(camStream){
+    camStream.getTracks().forEach(t=>t.stop());
+    camStream = null;
+  }
+  // reset camera state
+  duoTarget = 1;
+  duoModeActive = false;
+  const tbtn = $("duoToggleBtn");
+  if(tbtn){ tbtn.style.display="none"; tbtn.textContent=""; }
+}
+
+function toggleDuoTarget(){
+  if(!duoModeActive) return;
+  duoTarget = (duoTarget===1) ? 2 : 1;
+  const tbtn = $("duoToggleBtn");
+  if(tbtn) tbtn.textContent = `photo ${duoTarget}/2`;
+  toast(`capture photo ${duoTarget}/2`);
+}
+
+function takeSelfie(){
+  const video = $("camVideo");
+  const c = document.createElement("canvas");
+  const w = video.videoWidth || 720;
+  const h = video.videoHeight || 720;
+  c.width = w; c.height = h;
+  const ctx = c.getContext("2d");
+  ctx.drawImage(video, 0, 0, w, h);
+  const data = c.toDataURL("image/jpeg", 0.92);
+
+  if(duoModeActive){
+    if(duoTarget===1){
+      selfieDataUrl = data;
+      duoTarget = 2;
+      const tbtn = $("duoToggleBtn");
+      if(tbtn) tbtn.textContent = "photo 2/2";
+      toast("captured 1/2 · take 2nd");
+      // keep camera open for second photo
+      return;
+    } else {
+      selfieDataUrl2 = data;
+      toast("captured 2/2");
+      closeCamera();
+      return;
+    }
+  }
+
+  selfieDataUrl = data;
+  closeCamera();
+}
+
+function drawShareCard(){
+  const canvas = $("shareCanvas");
+  canvas.width = 1080;
+  canvas.height = 1920; // story
+  const ctx = canvas.getContext("2d");
+
+  // background
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  // selfie (if any) — supports duo split
+  const has1 = !!selfieDataUrl;
+  const has2 = !!selfieDataUrl2;
+
+  const drawCover = (img, dx, dy, dw, dh) => {
+    const ir = img.width / img.height;
+    const cr = dw / dh;
+    let sx=0, sy=0, sw=img.width, sh=img.height;
+    if(ir > cr){
+      sw = img.height * cr;
+      sx = (img.width - sw) / 2;
+    } else {
+      sh = img.width / cr;
+      sy = (img.height - sh) / 2;
+    }
+    ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+  };
+
+  if(has1 && has2){
+    const img1 = new Image();
+    const img2 = new Image();
+    return new Promise((resolve)=>{
+      let loaded = 0;
+      const done = ()=>{
+        loaded++;
+        if(loaded<2) return;
+        const cw = canvas.width, ch = canvas.height;
+        const half = Math.floor(cw/2);
+        drawCover(img1, 0, 0, half, ch);
+        drawCover(img2, half, 0, cw-half, ch);
+        // subtle divider
+        ctx.fillStyle = "rgba(0,0,0,.35)";
+        ctx.fillRect(half-2, 0, 4, ch);
+        overlayAndText(ctx, canvas);
+        resolve();
+      };
+      img1.onload = done;
+      img2.onload = done;
+      img1.src = selfieDataUrl;
+      img2.src = selfieDataUrl2;
+    });
+  }
+
+  if(has1){
+    const img = new Image();
+    return new Promise((resolve)=>{
+      img.onload = ()=>{
+        const cw = canvas.width, ch = canvas.height;
+        drawCover(img, 0, 0, cw, ch);
+        overlayAndText(ctx, canvas);
+        resolve();
+      };
+      img.src = selfieDataUrl;
+    });
+  }
+
+  overlayAndText(ctx, canvas);
+  return Promise.resolve();
+}
+
+function overlayAndText(ctx, canvas){
+  // gradient overlay using the two colors
+  const a = COLORS[state.myColorKey].hex;
+  const b = COLORS[state.theirColorKey].hex;
+  const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+  grad.addColorStop(0, a);
+  grad.addColorStop(1, b);
+  ctx.globalAlpha = 0.62;
+  ctx.fillStyle = grad;
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.globalAlpha = 1;
+
+  // subtle vignette
+  const vg = ctx.createRadialGradient(canvas.width/2, canvas.height/3, 10, canvas.width/2, canvas.height/3, canvas.width);
+  vg.addColorStop(0, "rgba(0,0,0,0)");
+  vg.addColorStop(1, "rgba(0,0,0,0.55)");
+  ctx.fillStyle = vg;
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  // minimal particles
+  ctx.globalAlpha = 0.10;
+  for(let i=0;i<18;i++){
+    const x = Math.random()*canvas.width;
+    const y = Math.random()*canvas.height*0.75;
+    const r = 2 + Math.random()*4;
+    ctx.beginPath();
+    ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle = "white";
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // text
+  ctx.fillStyle = "rgba(255,255,255,.96)";
+  ctx.textAlign = "center";
+  ctx.font = "700 64px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial";
+  ctx.fillText(state.lastReaction ? `${state.lastReaction}  👀` : "👀", canvas.width/2, 190);
+
+  ctx.font = "700 66px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial";
+  ctx.fillText("someone picked my vibe", canvas.width/2, 320);
+
+  ctx.font = "800 150px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial";
+  ctx.fillText(`${state.match}%`, canvas.width/2, 560);
+
+  ctx.font = "650 52px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial";
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  ctx.fillText(`${COLORS[state.myColorKey].name} × ${COLORS[state.theirColorKey].name}`, canvas.width/2, 660);
+
+  ctx.fillStyle = "rgba(255,255,255,.70)";
+  ctx.font = "600 46px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial";
+  ctx.fillText("pick yours", canvas.width/2, canvas.height - 210);
+
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  ctx.font = "700 54px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial";
+  ctx.fillText("tap the link", canvas.width/2, canvas.height - 145);
+
+  // tiny url (optional)
+  ctx.fillStyle = "rgba(255,255,255,.55)";
+  ctx.font = "500 30px -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial";
+  const short = new URL(makeVoteUrl(state.mode));
+  ctx.fillText(short.host, canvas.width/2, canvas.height - 90);
+}
+
+async function shareCard(){
+  const url = makeVoteUrl(state.mode);
+  await drawShareCard();
+
+  const canvas = $("shareCanvas");
+  canvas.toBlob(async (blob)=>{
+    if(!blob) return;
+    const file = new File([blob], "vibe-story.png", { type:"image/png" });
+
+    if(navigator.share){
+      try{
+        await navigator.share({ title:"Secret Vibe", text:"👀 someone picked your vibe", url, files:[file] });
+      }catch(e){}
+    }else{
+      const imgUrl = URL.createObjectURL(blob);
+      window.open(imgUrl, "_blank");
+    }
+  }, "image/png");
+}
+
+/* ======= Reactions (lightweight retention) ======= */
+function toast(msg){
+  const t = $("toast");
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  clearTimeout(toast._tm);
+  toast._tm = setTimeout(()=>t.classList.add("hidden"), 1200);
+}
+
+function react(emoji){
+  state.lastReaction = emoji;
+  toast(`${emoji} saved`);
+}
+
+/* ======= Routing ======= */
+
+function spawnParticles(){
+  // subtle glow dust around the result card
+  const card = $("resultCard");
+  if(!card) return;
+  const host = card;
+  for(let i=0;i<12;i++){
+    const p = document.createElement("div");
+    p.className = "sparkDot";
+    const r = 3 + Math.random()*4;
+    p.style.width = r+"px";
+    p.style.height = r+"px";
+    p.style.left = (10 + Math.random()*80) + "%";
+    p.style.top = (10 + Math.random()*80) + "%";
+    p.style.opacity = String(0.35 + Math.random()*0.35);
+    host.appendChild(p);
+    setTimeout(()=>p.remove(), 1200);
+  }
+}
+function spawnHearts(intensity){
+  // intensity: 0..1
+  const host = $("heartFx");
+  if(!host) return;
+  host.classList.remove("hidden");
+  const n = Math.max(6, Math.round(10 + 18*intensity));
+  for(let i=0;i<n;i++){
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = (Math.random() < 0.25) ? "💖" : "❤️";
+    h.style.left = (5 + Math.random()*90) + "%";
+    h.style.top = (65 + Math.random()*25) + "%";
+    h.style.fontSize = (14 + Math.random()*10) + "px";
+    h.style.animationDelay = (Math.random()*0.15) + "s";
+    host.appendChild(h);
+    setTimeout(()=>h.remove(), 1500);
+  }
+  setTimeout(()=>{
+    if(host.children.length===0) host.classList.add("hidden");
+  }, 1600);
+}
+
+function init(){
+  state.uid = getUid();
+
+  const u = new URL(window.location.href);
+  const isVote = u.searchParams.get("vote")==="1";
+  const forUid = u.searchParams.get("for");
+  const mode = u.searchParams.get("mode");
+
+  if(mode && MODES[mode]) setMode(mode);
+
+  if(isVote && forUid){
+    state.voteForUid = forUid;
+    state.voteMode = (mode && MODES[mode]) ? mode : "friends";
+    $("voteTitle").textContent = "pick their vibe";
+    $("voteSub").textContent = "one tap. anonymous.";
+    ["friends","crush","chaos","icebreaker"].forEach(m=>{
+      $("vMode"+cap(m)).classList.toggle("active", m===state.voteMode);
+    });
+    renderSwatches();
+    show("screenVote");
+    return;
+  }
+
+  renderHomeMeta();
+  show("screenHome");
+}
+
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+init();
+</script>
+</body>
+</html>
